@@ -1,10 +1,9 @@
-site_name: Learn Anything
-site_description: 通用学习笔记模板
+site_name: Learn Machine Learning
+site_description: 机器学习记录
 site_author: li-qingchen
-# 使用模板后必须修改下面三处：用户名、仓库名、站点地址
-site_url: https://username.github.io/learn-anything/
-repo_name: username/learn-anything
-repo_url: https://github.com/username/learn-anything
+site_url: https://li-qingchen.github.io/learn-machine-learning/
+repo_name: li-qingchen/learn-machine-learning
+repo_url: https://github.com/li-qingchen/learn-machine-learning
 edit_uri: edit/main/docs/
 
 theme:
@@ -54,5 +53,4 @@ extra_javascript:
   - javascripts/mermaid.js
 
 nav:
-  - 首页: index.md
-  - 功能示例: examples.md
+  - 简介: index.md
