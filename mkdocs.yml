@@ -1,0 +1,58 @@
+site_name: Learn Anything
+site_description: 通用学习笔记模板
+site_author: li-qingchen
+# 使用模板后必须修改下面三处：用户名、仓库名、站点地址
+site_url: https://username.github.io/learn-anything/
+repo_name: username/learn-anything
+repo_url: https://github.com/username/learn-anything
+edit_uri: edit/main/docs/
+
+theme:
+  name: shadcn
+  # 模板阶段 repo_url 是占位符，先关掉 star 数请求；填好仓库地址后可改为 true
+  show_stargazers: false
+  # shadcn 自带 KaTeX（css/js/字体），不需要额外配置 MathJax
+  katex_options:
+    trust: true
+  pygments_style:
+    light: shadcn-light
+    dark: github-dark
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - codehilite
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  # LaTeX 公式：主题自动加载 KaTeX
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.snippets
+  # mermaid 不是 shadcn 内置能力，保留需配合 javascripts/mermaid.js
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          # 用 div 而非 pre/code：Mermaid 读 innerHTML 时会把 <code> 标签当成图语法
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.mark
+  - pymdownx.tilde
+
+extra_javascript:
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+  - javascripts/mermaid.js
+
+nav:
+  - 首页: index.md
+  - 功能示例: examples.md

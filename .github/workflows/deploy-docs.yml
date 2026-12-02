@@ -1,0 +1,43 @@
+name: Deploy docs
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 同一分支上的多次推送只保留最后一次部署
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      # v8 起 setup-uv 不再发布 major tag，必须写完整版本号
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      # 只装 docs 组：src/ 里的 Python 运行时依赖不参与文档构建
+      - name: Install docs dependencies from lockfile
+        run: uv sync --frozen --only-group docs
+
+      - name: Build documentation
+        run: uv run --no-sync mkdocs build --strict
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages

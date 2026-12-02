@@ -1,0 +1,20 @@
+[project]
+name = "learn-anything"
+version = "0.1.0"
+description = "通用学习笔记模板：MkDocs (shadcn) + uv + GitHub Actions"
+requires-python = ">=3.11"
+dependencies = []
+
+# 文档工具放在独立的依赖组，不污染项目本身的运行时依赖
+[dependency-groups]
+docs = [
+    "mkdocs>=1.6.1,<2",
+    "mkdocs-shadcn>=0.13,<1",
+    "pymdown-extensions>=10.14,<11",
+    "pygments>=2.19",
+]
+
+[tool.uv]
+package = false
+# 让 uv sync / uv run 默认就带上 docs 组，本地无需额外参数
+default-groups = ["docs"]
